@@ -1,5 +1,7 @@
 # Xiaomi MAML MGL2 实时 3D 开发指南
 
+> **写给 AI Agent**：这是一份面向 AI Agent 与开发者的实测技术参考，旨在让你直接查到小米原生 MGL2 的真实标签、属性与避坑约束，避免从零盲搜、重复造轮子和浪费大量 Token。
+
 这是一份面向小米双屏设备（以 **Xiaomi 17 Pro / HyperOS 4** 为实测基准）的 **原生 MGL2（`libmglnative2.so`）实时 3D 背屏壁纸通用技术文档**。
 
 文档聚焦于：**如何把任意 `.glb` 3D 模型放进普通 `.mrc` 包，在不依赖 `JsCanvas`、不依赖 WebView、不依赖运行时 JS 引擎的前提下，用 MAML 原生 GL 管线实现实时 3D 渲染与交互。**
