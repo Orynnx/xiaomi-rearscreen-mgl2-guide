@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetConfig version="1">
+  <SeekBar name="cfgGyro" displayTitle="陀螺仪灵敏度 (0低 1中 2高 3关)" default="1" from="0" to="3" />
+  <OnOff name="cfgAutoCal" displayTitle="唤醒自动校准中值" default="1" />
+  <OnOff name="cfgInk" displayTitle="描线轮廓" default="1" />
+  <SeekBar name="cfgBlush" displayTitle="腮红浓度 (0无 1淡 2中 3浓)" default="2" from="0" to="3" />
+  <OnOff name="cfgBlink" displayTitle="自动眨眼" default="1" />
+  <OnOff name="cfgHud" displayTitle="显示日期天气与步数" default="1" />
+  <SeekBar name="cfgBg" displayTitle="背景主题 (0星眠蓝 1暮色紫 2暖霞粉 3极夜青)" default="0" from="0" to="3" />
+  <SeekBar name="cfgSway" displayTitle="耳发晃动强度 (对数曲线 0-10)" default="6" from="0" to="10" />
+</WidgetConfig>
