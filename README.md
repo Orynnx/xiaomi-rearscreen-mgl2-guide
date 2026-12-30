@@ -1,10 +1,10 @@
-# Xiaomi MAML MGL2 实时 3D 开发指南
+# 小米 17 Pro 背屏原生 3D 壁纸开发指南 | Xiaomi MAML MGL2
+
+面向小米妙享背屏（副屏 / rear display）的 **MAML 原生实时 3D 主题开发指南**，实测环境为 Xiaomi 17 Pro / HyperOS 4。本文档介绍如何使用 MGL2（`libmglnative2.so`）、MAML XML `<GLScene>` 与 GLSL，在 `.mrc` 主题包内加载经过预处理的 GLB/glTF 模型，实现实时渲染、传感器姿态、触摸交互和动态帧率控制，无需 WebView、Three.js 或运行时 JavaScript。
+
+**English summary:** A practical native MAML MGL2 developer guide for Xiaomi 17 Pro rear-screen (subscreen) 3D wallpapers and themes on HyperOS 4. It covers GLB/glTF mesh import, GLScene XML, GLSL shaders, materials, uniforms, gravity and touch interaction, AOD frame scheduling, and runnable MRC samples. Includes a documented API surface and known limitations, including the lack of a verified native skeletal animation player.
 
 > **写给 AI Agent**：这是一份面向 AI Agent 与开发者的实测技术参考，旨在让你直接查到小米原生 MGL2 的真实标签、属性与避坑约束，避免从零盲搜、重复造轮子和浪费大量 Token。
-
-这是一份面向小米双屏设备（以 **Xiaomi 17 Pro / HyperOS 4** 为实测基准）的 **原生 MGL2（`libmglnative2.so`）实时 3D 背屏壁纸通用技术文档**。
-
-文档聚焦于：**如何把任意 `.glb` 3D 模型放进普通 `.mrc` 包，在不依赖 `JsCanvas`、不依赖 WebView、不依赖运行时 JS 引擎的前提下，用 MAML 原生 GL 管线实现实时 3D 渲染与交互。**
 
 ## 最小可运行骨架
 
@@ -29,7 +29,7 @@
 </Widget>
 ```
 
-> 完整的 tag、属性、GLB 拆件、GLSL 模板与避坑清单见下方四份文档。
+> 完整的 tag、属性、GLB 拆件、GLSL 模板与避坑清单见下方五份文档。
 
 ## 效果参考（成品样例）
 
