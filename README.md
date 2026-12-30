@@ -51,6 +51,7 @@
 | [02. GLB 预处理与 GLSL 着色器规范](docs/02-glb-and-shaders.md) | 离线拆件、`location 3/5`、`VertexLayout.SEPARATE`、剥离蒙皮、最小 GLSL 模板、Linear→sRGB、uniform 打包避坑 |
 | [03. 传感器、触摸弹性与帧率控制](docs/03-sensors-and-touch.md) | `SensorBinder` 重力视差、点按脉冲与拖拽回弹公式、`FrameRateCommand` 动态节能 |
 | [04. 画布排版与 `var_config.xml` 联动](docs/04-layout-config.md) | `904×572` 副屏尺寸、双摄避让坐标、`#view_width` 自适应、`var_config.xml` 准确属性名 |
+| [05. MGL2 完整接口面速查](docs/05-complete-api-surface.md) | 从 `com.miui.maml.elements.mgl` 27 个类扫描出的全部标签、属性与 18 种 Uniform 类型（含 `compute`、`RenderTexture`、`ParticlePainter`、`instanceCount`） |
 
 ## 仓库内容
 
