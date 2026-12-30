@@ -6,6 +6,24 @@
 
 ![Xiaomi 17 Pro 副屏实时 3D 渲染实拍](assets/device-rear-3d.png)
 
+## 效果展示
+
+### MGL2 实时 3D（`Orynnx-StarNap-3D.mrc`）
+
+| 亮屏待机 | 息屏（AOD） | 轻拍闭眼笑 |
+| --- | --- | --- |
+| ![亮屏待机](assets/full-preview-light.png) | ![息屏](assets/full-preview-dark.png) | ![轻拍闭眼笑](assets/full-pat.png) |
+
+| 单侧拉脸形变 | 重力向左上方倾斜 | 重力向右倾斜 |
+| --- | --- | --- |
+| ![单侧拉脸](assets/full-pull.png) | ![左倾](assets/full-tilt-leftup.png) | ![右倾](assets/full-tilt-right.png) |
+
+### 混合渲染对照（`Orynnx-StarNap.mrc`）
+
+| 亮屏 | 息屏 | 捏脸与耳朵 | 亮息屏过渡 |
+| --- | --- | --- | --- |
+| ![亮屏](assets/starnap-day.png) | ![息屏](assets/starnap-aod.png) | ![捏脸与耳朵](assets/starnap-poses.png) | ![亮息屏过渡](assets/starnap-motion.png) |
+
 ## 成品样例
 
 本仓库附带可直接参考的成品背屏卡片（`sample/`）：
