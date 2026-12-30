@@ -1,29 +1,56 @@
-# 04. 904×572 画布、自适应排版与 `var_config.xml`
+# 04. 画布排版与 `var_config.xml` 联动
 
-## 1. 副屏分辨率与镜头安全区
+## 1. 副屏画布尺寸与双摄安全区
 
-在 Xiaomi 17 Pro 上实测副屏参数：
+以 **Xiaomi 17 Pro** 为例：
 - 物理分辨率：**`904 × 572`**
-- 左侧双摄参考中心（基于实机背屏截帧拟合圆）：
-  - 上镜：`(140, 142)`，半径约 `129 px`
-  - 下镜：`(140, 430)`，半径约 `129 px`
-- 推荐进度弧半径 `142 px`、线宽 `3.5 px`，在靠内侧留出安全间隙；**不要在成包里画黑圆**。
+- 左侧双摄参考区域（实测截帧拟合）：
+  - 上镜中心：`(140, 142)`，半径约 `129 px`
+  - 下镜中心：`(140, 430)`，半径约 `129 px`
+- 绕镜头外缘画弧线时，建议半径 `142 px`、线宽 `3.5 px`；**不要在资源包内绘制黑色遮挡圆**。
 
-## 2. 使用 `#view_width` 做自适应排版
+## 2. `#view_width` 自适应比例
 
-如果 `manifest.xml` 直接写死 `screenWidth="904"` 和固定像素坐标（如 `w="904" h="572"`），在副屏 `904×572` 上显示正常，但在不同尺寸的预览容器里容易出现裁切或偏移。
+`manifest.xml` 建议避免把所有坐标写死为固定像素。参考系统写法：
 
-**推荐写法**：像系统壁纸一样通过 `#view_width` 计算缩放系数（例如 `<Var name="sr" type="number" expression="(#view_width / 904)"/>`），把 2D 元素的位置与宽高统一乘以 `#sr`。
+```xml
+<Var name="sr" type="number" expression="(#view_width / 904)" />
+```
 
-## 3. `var_config.xml` 写法（配合 MGL2 uniform）
+把 2D 元素的位置和宽高乘以 `#sr`，这样无论是 `904×572` 的真背屏还是不同尺寸的预览容器，排版都不会裁切偏移。
 
-把可调参数通过 `var_config.xml` 暴露出来后，即可在 `manifest.xml` 里直接把同名变量传给 MGL2 的 shader uniform（如灵敏度、腮红浓度、描线开关、背景主题）。
+## 3. `var_config.xml` 语法与 MGL2 Uniform 联动
 
-注意小米 `ParseEditMamlConfig` 读取的**准确属性名**：
+通过在 `.mrc` 根目录放置 `var_config.xml`，可以把参数直接暴露给小米原生 MAML 配置编辑器，并在 `manifest.xml` 里传给 GLSL uniform。
 
-| 控件 | 错误写法 | 正确写法 |
-| --- | --- | --- |
-| `OnOff` / `SeekBar` 标题 | `text="..."` | **`displayTitle="..."`** |
-| `SeekBar` 范围 | `min="0" max="3"` | **`from="0" to="3"`** |
+**实测必填属性名**（`com.miui.maml.widget.edit.ParseEditMamlConfig`）：
 
-完整样例见 [`sample/var_config.xml`](../sample/var_config.xml)。
+| 控件 | 正确属性名 | 常见错误写法 | 写错的后果 |
+| --- | --- | --- | --- |
+| `OnOff` / `SeekBar` 标题 | **`displayTitle`** | `text` | 开关/滑块无标题 |
+| `SeekBar` 范围 | **`from` / `to`** | `min` / `max` | 最小值和最大值均为 `0`，滑块变空槽 |
+
+完整样例见 [`sample/var_config.xml`](../sample/var_config.xml)：
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetConfig version="1">
+  <SeekBar name="cfgGyro" displayTitle="陀螺仪灵敏度 (0低 1中 2高 3关)" default="1" from="0" to="3" />
+  <OnOff name="cfgAutoCal" displayTitle="唤醒自动校准中值" default="1" />
+  <OnOff name="cfgInk" displayTitle="描线轮廓" default="1" />
+  <SeekBar name="cfgBlush" displayTitle="腮红浓度 (0无 1淡 2中 3浓)" default="2" from="0" to="3" />
+  <OnOff name="cfgBlink" displayTitle="自动眨眼" default="1" />
+  <OnOff name="cfgHud" displayTitle="显示日期天气与步数" default="1" />
+  <SeekBar name="cfgBg" displayTitle="背景主题 (0星眠蓝 1暮色紫 2暖霞粉 3极夜青)" default="0" from="0" to="3" />
+  <SeekBar name="cfgSway" displayTitle="耳发晃动强度 (对数曲线 0-10)" default="6" from="0" to="10" />
+</WidgetConfig>
+```
+
+在 `manifest.xml` 中声明同名默认变量并直接喂给 `<Uniform>`：
+
+```xml
+<Var name="cfgInk" expression="1" const="true" />
+<Var name="cfgBg" expression="0" const="true" />
+<!-- 传给 GLSL -->
+<Uniform name="uBg" type="float4" valueExp="#backDX,#backDY,#cfgBg,0" />
+```
