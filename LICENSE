@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2026 Orynnx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the documentation, XML examples, GLSL shaders, and build tools (collectively
+"Code and Documentation") in this repository, to deal in the Code and
+Documentation without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Code and Documentation, and to permit persons to whom the Code and
+Documentation is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Code and Documentation.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+### Artwork and Sample Assets Reservation
+
+All character designs, artwork, rendered preview images (`assets/`), and
+packaged sample wallpaper files (`Orynnx-StarNap-3D.mrc`, `Orynnx-StarNap.mrc`
+distributed via GitHub Releases) are **Copyright (c) 2026 Orynnx. All Rights Reserved.**
+
+They are provided strictly for **personal study, technical research, and
+reference purposes only**. Commercial use, redistribution, modification for
+re-release, or derivative character distribution is NOT permitted without
+explicit written permission from the copyright holder.
+
+---
+
+### Third-Party Notices
+
+Glass refraction, chromatic aberration, and edge-highlight algorithms adapted
+for glyph rendering originate from **Glasmio Glass 0.1.0** (Apache License 2.0).
+See `NOTICE.txt` and `Glasmio-LICENSE.txt`.

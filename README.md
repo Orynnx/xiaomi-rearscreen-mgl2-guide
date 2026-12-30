@@ -31,7 +31,12 @@
 
 ## 效果参考（成品样例）
 
-仓库 `sample/` 目录附带了按本规范构建的成品 `.mrc` 参考包：
+成品 `.mrc` 参考包已放在 [GitHub Releases (`v1.0.0-sample`)](https://github.com/Orynnx/xiaomi-rearscreen-mgl2-guide/releases/tag/v1.0.0-sample) 附件中（**仅限个人研究与学习使用**）：
+
+| Release 附件 | 说明 |
+| --- | --- |
+| `Orynnx-StarNap-3D.mrc` | 纯 MGL2 实时 3D 成品参考包（含 `var_config.xml`） |
+| `Orynnx-StarNap.mrc` | 混合渲染（离线姿态 + 实时运动）对照包 |
 
 ![Xiaomi 17 Pro 副屏实时 3D 渲染实拍](assets/device-rear-3d.png)
 
@@ -60,10 +65,9 @@
 ├── shaders/                    # 实际可运行的 GLSL 着色器参考（11 个文件）
 ├── tools/split_mgl.mjs         # 多 mesh GLB → 单 primitive GLB 离线拆件脚本
 ├── sample/
-│   ├── Orynnx-StarNap-3D.mrc   # 纯 MGL2 实时 3D 参考包
-│   ├── Orynnx-StarNap.mrc      # 混合渲染（离线姿态+实时运动）对照包
-│   └── var_config.xml          # 可编辑配置参考
-├── assets/                     # 真机与效果参考图
+│   └── var_config.xml          # 可编辑配置参考（成品 .mrc 见 GitHub Releases）
+├── assets/                     # 真机与效果参考图（版权保留，仅限研究学习）
+├── LICENSE                     # 文档与代码 MIT；角色美术与成品包保留版权
 ├── NOTICE.txt                  # 第三方声明（Glasmio 0.1.0, Apache-2.0）
 └── Glasmio-LICENSE.txt
 ```
@@ -77,8 +81,11 @@
 
 > WebView 路线与社区 MAML 语法可参考 [wmqc97/mi-backscreen-themes](https://github.com/wmqc97/mi-backscreen-themes) 与 [wmqc97/MAML-Theme-Reference](https://github.com/wmqc97/MAML-Theme-Reference)。
 
-## 验证范围与声明
+## 验证范围、授权与声明
 
-- 实测环境：**Xiaomi 17 Pro (`pandora`) / HyperOS `OS4.0` / API 37**（副屏 `904 × 572`）。
-- 玻璃折射/色散算法参考自 **Glasmio Glass 0.1.0**（Apache-2.0），见 [`NOTICE.txt`](NOTICE.txt) 与 [`Glasmio-LICENSE.txt`](Glasmio-LICENSE.txt)。
+- 实测环境：**Xiaomi 17 Pro (`pandora`) / HyperOS `OS4.0` / API 37**，`com.android.thememanager 11.6.2.2`（副屏 `904 × 572`）。
+- **授权说明**：
+  - 文档、XML 模板、GLSL 着色器源码与工具脚本采用 **[MIT License](LICENSE)** 开源；
+  - 仓库中的角色美术、预览图片（`assets/`）以及 Releases 中的成品 `.mrc` 样例包 **版权归 Orynnx 所有**，**仅授权用于个人研究、学习与技术参考**，禁止商业使用、二次分发或衍生角色发布；
+  - 玻璃折射/色散算法改编自 **Glasmio Glass 0.1.0**（Apache-2.0），见 [`NOTICE.txt`](NOTICE.txt) 与 [`Glasmio-LICENSE.txt`](Glasmio-LICENSE.txt)。
 - 本项目为独立社区技术整理，与小米公司无隶属或背书关系。

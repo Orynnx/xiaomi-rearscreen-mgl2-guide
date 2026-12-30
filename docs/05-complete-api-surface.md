@@ -1,6 +1,6 @@
 # 05. MGL2 完整接口面速查（`com.miui.maml.elements.mgl`）
 
-本文档直接从 `com.miui.maml.elements.mgl` 的 **27 个 Java 类** 静态扫描提取，列出该版本 MAML 引擎暴露的全部 XML 标签、属性与枚举值。
+本文档直接从 **`com.android.thememanager 11.6.2.2`（Xiaomi 17 Pro `pandora` / HyperOS `OS4.0` / API 37）** 中的 `com.miui.maml.elements.mgl` 全部 **27 个 Java 类** 静态扫描提取，列出该版本 MAML 引擎暴露的 XML 标签、属性与枚举值。其他 HyperOS 或主题壁纸版本可能存在增减，请以对应版本实测为准。
 
 > **状态标注**：未标注的字段为“引擎源码中存在”；**实测**表示已在 `Orynnx-StarNap-3D.mrc` 真机运行验证。其余能力（如 `compute`、`ParticlePainter`、`RenderTexture`、`UniformBuffer`、`instanceCount`）尚未做单独真机验收。
 
